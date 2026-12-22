@@ -1,5 +1,8 @@
 ## Aquamarine
 
+> **AI-Friendly Fork (`xander1421/aquamarine`):** an upstream-tracking fork of `hyprwm/aquamarine`, used by [`xander1421/Hyprland`](https://github.com/xander1421/Hyprland). Contributions are judged on working code and tests, not on whether a human or an AI wrote them. No vouching gates. See `AGENTS.md`.
+
+
 Aquamarine is a very light linux rendering backend library. It provides basic abstractions
 for an application to render on a Wayland session (in a window) or a native DRM session.
 
