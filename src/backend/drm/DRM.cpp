@@ -2178,6 +2178,7 @@ void Aquamarine::SDRMConnector::connect(drmModeConnector* connector) {
     backend->backend->log(AQ_LOG_DEBUG, "drm: Dumping detected modes:");
 
     auto currentModeInfo = getCurrentMode();
+    bool adoptedCurrent  = false;
 
     for (int i = 0; i < connector->count_modes; ++i) {
         auto& drmMode = connector->modes[i];
@@ -2198,8 +2199,9 @@ void Aquamarine::SDRMConnector::connect(drmModeConnector* connector) {
 
         output->modes.emplace_back(aqMode);
 
-        if (currentModeInfo && std::memcmp(&drmMode, currentModeInfo, sizeof(drmModeModeInfo)) != 0) {
+        if (currentModeInfo && std::memcmp(&drmMode, currentModeInfo, sizeof(drmModeModeInfo)) == 0) {
             output->state->setMode(aqMode);
+            adoptedCurrent = true;
 
             //uint64_t modeID = 0;
             // getDRMProp(backend->gpu->fd, crtc->id, crtc->props.mode_id, &modeID);
@@ -2210,7 +2212,8 @@ void Aquamarine::SDRMConnector::connect(drmModeConnector* connector) {
                                           aqMode->preferred ? " (preferred)" : ""));
     }
 
-    if (!currentModeInfo && fallbackMode)
+    // also covers a current mode that is not in the connector's mode list
+    if (!adoptedCurrent && fallbackMode)
         output->state->setMode(fallbackMode);
 
     if (currentModeInfo)
